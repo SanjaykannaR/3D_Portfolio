@@ -1,0 +1,6 @@
+.env
+.env.local
+.env.example
+.local-cms.json
+node_modules
+.vercel

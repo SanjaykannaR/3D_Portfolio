@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>R. Sanjay Kanna — Full-Stack Developer</title>
+    <meta
+      name="description"
+      content="Scroll-driven cinematic portfolio of R. Sanjay Kanna — Full-Stack Developer specializing in React, Next.js, Node.js, TypeScript, and AI integrations."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      id="google-fonts-link"
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@300;400;500;600;700&display=swap"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <!-- Full-screen blob preloader -->
+    <div id="loader" class="loader" aria-live="polite">
+      <div class="loader__inner">
+        <div class="loader__name" id="loader-name">R. SANJAY KANNA</div>
+        <div class="loader__track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+          <div class="loader__fill" id="loader-fill"></div>
+        </div>
+        <div class="loader__meta">
+          <span class="loader__label">Loading studio film</span>
+          <span class="loader__pct" id="loader-pct">0%</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Fixed top navigation & progress bar -->
+    <header class="topbar" id="topbar">
+      <button type="button" class="topbar__brand" data-nav="intro" id="topbar-name">
+        R. SANJAY KANNA
+      </button>
+      <nav class="topbar__nav" aria-label="Portfolio sections">
+        <button type="button" class="nav-btn is-active" data-nav="intro">Home</button>
+        <button type="button" class="nav-btn" data-nav="about">About</button>
+        <button type="button" class="nav-btn" data-nav="work">Work</button>
+        <button type="button" class="nav-btn" data-nav="skills">Skills</button>
+        <button type="button" class="nav-btn" data-nav="resume">Résumé</button>
+        <button type="button" class="nav-btn" data-nav="contact">Contact</button>
+      </nav>
+      <div class="topbar__progress" id="scroll-progress"></div>
+    </header>
+
+    <!-- Fixed full-screen video stage -->
+    <main class="stage" aria-hidden="true">
+      <div class="video-wrap" id="video-wrap">
+        <video
+          id="film"
+          muted
+          playsinline
+          webkit-playsinline
+          preload="auto"
+          poster="media/poster.jpg"
+        ></video>
+        <svg
+          class="contact-frame"
+          id="contact-svg"
+          viewBox="0 0 1000 1000"
+          preserveAspectRatio="none"
+          aria-hidden="true"
+        >
+          <rect id="contact-rect" x="225" y="85" width="185" height="830" rx="18" />
+        </svg>
+      </div>
+      <div class="mobile-scrim"></div>
+    </main>
+
+    <!-- Scroll-to-begin hint -->
+    <div class="scroll-hint" id="scroll-hint">
+      <span>Scroll to begin</span>
+      <span class="scroll-hint__line"></span>
+    </div>
+
+    <!-- Fixed section overlays driven by film time -->
+    <div class="sections" id="sections">
+      <!-- 00: Intro -->
+      <section class="sec sec--intro" id="sec-intro" aria-label="Intro">
+        <div class="intro-block">
+          <p class="intro-kicker">Hi, I'm</p>
+          <h1 class="intro-name">
+            <span id="intro-line1">R. SANJAY</span>
+            <span class="accent" id="intro-line2">KANNA</span>
+          </h1>
+          <p class="intro-role" id="intro-role"></p>
+          <div class="intro-status">
+            <span class="status-dot" aria-hidden="true"></span>
+            <span id="intro-status"></span>
+          </div>
+        </div>
+      </section>
+
+      <!-- 01: About -->
+      <section class="sec sec--about" id="sec-about" aria-label="About">
+        <div class="glass-panel about-panel">
+          <p class="eyebrow" id="about-eyebrow"></p>
+          <h2 class="sec-title" id="about-title"></h2>
+          <p class="about-body" id="about-body"></p>
+          <div class="stats-grid" id="about-stats"></div>
+        </div>
+      </section>
+
+      <!-- 02: Work -->
+      <section class="sec sec--work" id="sec-work" aria-label="Work">
+        <div class="work-stage">
+          <p class="eyebrow" id="work-eyebrow"></p>
+          <h2 class="work-heading" id="work-title"></h2>
+          <div class="work-cards" id="work-cards"></div>
+        </div>
+      </section>
+
+      <!-- 03: Skills -->
+      <section class="sec sec--skills" id="sec-skills" aria-label="Skills">
+        <div class="skills-stage">
+          <p class="eyebrow" id="skills-eyebrow"></p>
+          <h2 class="sec-title" id="skills-title"></h2>
+          <div class="skills-grid" id="skills-grid"></div>
+        </div>
+      </section>
+
+      <!-- 04: Résumé -->
+      <section class="sec sec--resume" id="sec-resume" aria-label="Résumé">
+        <div class="paper-card" id="resume-card">
+          <div class="paper-card__grip" aria-hidden="true"></div>
+          <p class="eyebrow eyebrow--dark" id="resume-eyebrow"></p>
+          <div class="resume-group">
+            <h3>EXPERIENCE</h3>
+            <div id="resume-exp"></div>
+          </div>
+          <div class="resume-group">
+            <h3>EDUCATION</h3>
+            <div id="resume-edu"></div>
+          </div>
+          <a
+            class="resume-btn"
+            id="resume-download"
+            href="media/resume.pdf"
+            target="_blank"
+            rel="noopener"
+            download="Sanjay_Kanna_Resume.pdf"
+          ></a>
+        </div>
+      </section>
+
+      <!-- 05: Contact -->
+      <section class="sec sec--contact" id="sec-contact" aria-label="Contact">
+        <div class="contact-panel" id="contact-panel">
+          <p class="eyebrow" id="contact-eyebrow"></p>
+          <h2 class="contact-title">
+            <span id="contact-line1"></span>
+            <span class="accent" id="contact-line2"></span>
+          </h2>
+          <a class="contact-email" id="contact-email" href="#"></a>
+          <p class="contact-phone" id="contact-phone"></p>
+          <div class="contact-socials" id="contact-socials"></div>
+        </div>
+      </section>
+    </div>
+
+    <!-- Scroll runway -->
+    <div class="scroll-runway" id="scroll-runway" aria-hidden="true"></div>
+
+    <script src="config.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>

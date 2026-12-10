@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Portfolio Admin — R. Sanjay Kanna</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700&display=swap"
+    />
+    <link rel="stylesheet" href="admin.css" />
+  </head>
+  <body>
+    <!-- Login View -->
+    <main id="login-view" class="login-wrap">
+      <div class="login-card">
+        <p class="eyebrow">PORTFOLIO CMS</p>
+        <h1 class="login-title">Admin Sign In</h1>
+        <p class="login-sub" id="login-sub">
+          Restricted to <strong>sanjaykanna75@gmail.com</strong>. Edit content, projects, skills, theme, and résumé without touching code.
+        </p>
+        <div id="dev-hint" class="banner banner--info is-hidden"></div>
+        <div id="clerk-sign-in"></div>
+
+        <form id="login-form" class="is-hidden" style="display: flex; flex-direction: column; gap: 14px">
+          <label class="field">
+            <span>Admin Passcode (Local Dev)</span>
+            <input
+              id="password-input"
+              type="password"
+              autocomplete="current-password"
+              placeholder="Enter admin passcode"
+              required
+            />
+          </label>
+          <button type="submit" id="login-btn" class="btn btn--primary btn--full">
+            Sign In
+          </button>
+        </form>
+
+        <p id="login-error" class="error-text is-hidden" role="alert"></p>
+        <button type="button" id="wrong-account-btn" class="btn btn--ghost btn--full is-hidden">
+          Sign out &amp; switch account
+        </button>
+        <a href="/" class="back-link">← Back to Portfolio</a>
+      </div>
+    </main>
+
+    <!-- Dashboard View -->
+    <div id="app-view" class="app-shell is-hidden">
+      <header class="app-header">
+        <div class="app-header__left">
+          <span class="brand-mark">PORTFOLIO ADMIN</span>
+          <span id="storage-pill" class="pill">Checking storage…</span>
+          <span id="auth-pill" class="pill"></span>
+          <span id="dirty-pill" class="pill pill--warn is-hidden">Unsaved changes</span>
+        </div>
+        <div class="app-header__actions">
+          <a href="/?fresh=1" target="_blank" rel="noopener" class="btn btn--ghost">
+            Preview Live ↗
+          </a>
+          <button type="button" id="export-btn" class="btn btn--ghost">Export JSON</button>
+          <button type="button" id="reset-btn" class="btn btn--ghost">Reset Defaults</button>
+          <button type="button" id="save-btn" class="btn btn--primary">Save Changes</button>
+          <button type="button" id="logout-btn" class="btn btn--ghost">Logout</button>
+        </div>
+      </header>
+
+      <div id="toast" class="toast is-hidden" role="status" aria-live="polite"></div>
+
+      <div class="app-body">
+        <aside class="sidebar" aria-label="Editor sections">
+          <button type="button" class="tab-btn is-active" data-tab="brand">Brand &amp; Theme</button>
+          <button type="button" class="tab-btn" data-tab="about">About &amp; Stats</button>
+          <button type="button" class="tab-btn" data-tab="work">Projects</button>
+          <button type="button" class="tab-btn" data-tab="skills">Skills</button>
+          <button type="button" class="tab-btn" data-tab="resume">Résumé &amp; Media</button>
+          <button type="button" class="tab-btn" data-tab="contact">Contact &amp; Socials</button>
+          <button type="button" class="tab-btn" data-tab="timings">Film Timings</button>
+          <button type="button" class="tab-btn" data-tab="revisions">Revision History</button>
+        </aside>
+
+        <section class="editor-pane" id="editor-pane"></section>
+      </div>
+    </div>
+
+    <script src="admin.js" type="module"></script>
+  </body>
+</html>

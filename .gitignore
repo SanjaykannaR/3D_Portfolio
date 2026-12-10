@@ -1,0 +1,11 @@
+node_modules/
+site/node_modules/
+.env
+.env.local
+site/.env
+site/.env.local
+.vercel/
+site/.vercel/
+site/.local-cms.json
+film_master.mp4
+clips/
