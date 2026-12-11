@@ -28,11 +28,11 @@ ffmpeg -y \
   " \
   -map "[out]" -an -c:v libx264 -crf 17 -preset medium -pix_fmt yuv420p -movflags +faststart film_master.mp4
 
-echo "[2/4] Encoding desktop scroll-scrubbing video (1280px, -g 1)..."
-ffmpeg -y -i film_master.mp4 -an -vf "scale=1280:-2" -c:v libx264 -crf 27 -g 1 -keyint_min 1 -pix_fmt yuv420p -movflags +faststart site/media/film.mp4
+echo "[2/4] Encoding desktop scroll-scrubbing video (1920x1080, crf 23, -g 1)..."
+ffmpeg -y -i film_master.mp4 -an -c:v libx264 -crf 23 -preset medium -g 1 -keyint_min 1 -pix_fmt yuv420p -movflags +faststart site/media/film.mp4
 
-echo "[3/4] Encoding mobile scroll-scrubbing video (854px, -g 1)..."
-ffmpeg -y -i film_master.mp4 -an -vf "scale=854:-2" -c:v libx264 -crf 28 -g 1 -keyint_min 1 -pix_fmt yuv420p -movflags +faststart site/media/film_mobile.mp4
+echo "[3/4] Encoding mobile scroll-scrubbing video (1280x720, crf 24, -g 1)..."
+ffmpeg -y -i film_master.mp4 -an -vf "scale=1280:-2" -c:v libx264 -crf 24 -preset medium -g 1 -keyint_min 1 -pix_fmt yuv420p -movflags +faststart site/media/film_mobile.mp4
 
 echo "[4/4] Extracting poster.jpg..."
 ffmpeg -y -i film_master.mp4 -frames:v 1 -q:v 2 site/media/poster.jpg -loglevel error

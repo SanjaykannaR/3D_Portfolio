@@ -12,10 +12,24 @@
   const topbarName = document.getElementById("topbar-name");
   const progressBar = document.getElementById("scroll-progress");
   const scrollHint = document.getElementById("scroll-hint");
+  const stepControls = document.getElementById("step-controls");
+  const stepPrevBtn = document.getElementById("step-prev");
+  const stepNextBtn = document.getElementById("step-next");
+  const stepLabel = document.getElementById("step-label");
   const runway = document.getElementById("scroll-runway");
   const video = document.getElementById("film");
   const contactRect = document.getElementById("contact-rect");
   const navButtons = Array.from(document.querySelectorAll(".nav-btn"));
+
+  const HOLD_ORDER = ["intro", "about", "work", "skills", "resume", "contact"];
+  const HOLD_LABELS = {
+    intro: "Home",
+    about: "About",
+    work: "Work",
+    skills: "Skills",
+    resume: "Résumé",
+    contact: "Contact",
+  };
 
   const sectionEls = {
     intro: document.getElementById("sec-intro"),
@@ -38,6 +52,8 @@
   let loaderDismissed = false;
   let rectLength = 0;
   let liveConfigPromise = Promise.resolve();
+  let lastFrameAt = performance.now();
+  let navAnimRaf = null;
 
   function mergeConfig(target, remote) {
     if (!remote || typeof remote !== "object") return;
@@ -325,8 +341,10 @@
     progressBar.style.width = `${(ratio * 100).toFixed(2)}%`;
     if (y > 40) {
       scrollHint.classList.add("is-hidden");
+      if (stepControls) stepControls.classList.add("is-visible");
     } else {
       scrollHint.classList.remove("is-hidden");
+      if (stepControls) stepControls.classList.remove("is-visible");
     }
 
     let mappedTime = segmentRanges[0]?.t[0] ?? 0;
@@ -371,6 +389,12 @@
       navButtons.forEach((btn) => {
         btn.classList.toggle("is-active", btn.dataset.nav === currentSectionForNav);
       });
+      const idx = HOLD_ORDER.indexOf(currentSectionForNav);
+      if (stepLabel && idx !== -1) {
+        stepLabel.textContent = HOLD_LABELS[currentSectionForNav] || currentSectionForNav;
+        if (stepPrevBtn) stepPrevBtn.disabled = idx <= 0;
+        if (stepNextBtn) stepNextBtn.disabled = idx >= HOLD_ORDER.length - 1;
+      }
     }
 
     // Work staggered 3D card fly-in
@@ -408,14 +432,61 @@
     contactRect.style.strokeDashoffset = String(Math.round(rectLength * (1 - frameP)));
   }
 
-  function tick() {
+  function easeInOutCubic(x) {
+    return x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
+  }
+
+  function cancelNavScroll() {
+    if (navAnimRaf !== null) {
+      cancelAnimationFrame(navAnimRaf);
+      navAnimRaf = null;
+    }
+  }
+
+  function animateToSegment(id) {
+    const seg = segmentRanges.find((s) => s.id === id);
+    if (!seg) return;
+
+    cancelNavScroll();
+    const startY = window.scrollY;
+    const targetY = (seg.start + seg.end) * 0.5;
+    const filmDelta = Math.abs(seg.t[0] - currentHead);
+    // Paced duration (~240ms per film second, 1.5s..3.6s) so every transition is watchable
+    const duration = Math.max(1500, Math.min(3600, filmDelta * 240));
+    const startAt = performance.now();
+
+    const step = (now) => {
+      const elapsed = now - startAt;
+      const p = clamp01(elapsed / duration);
+      window.scrollTo(0, startY + (targetY - startY) * easeInOutCubic(p));
+      if (p < 1) {
+        navAnimRaf = requestAnimationFrame(step);
+      } else {
+        navAnimRaf = null;
+      }
+    };
+
+    navAnimRaf = requestAnimationFrame(step);
+  }
+
+  function tick(now) {
+    const dt = Math.min(0.05, Math.max(0.001, (now - lastFrameAt) / 1000));
+    lastFrameAt = now;
+
     const activeHoldId = mapScrollToFilm();
-    currentHead += (targetTime - currentHead) * 0.16;
+    const diff = targetTime - currentHead;
+    // Frame-rate independent smooth easing + max playhead speed (5.5x) so fast wheel flicks never teleport
+    const smoothStep = diff * (1 - Math.exp(-8.5 * dt));
+    const maxStep = 5.5 * dt;
+    const clampedStep =
+      Math.abs(smoothStep) > maxStep ? Math.sign(smoothStep) * maxStep : smoothStep;
+
+    currentHead += Math.abs(diff) < 0.004 ? diff : clampedStep;
 
     if (
       video.readyState >= 2 &&
       !video.seeking &&
-      Math.abs(currentHead - video.currentTime) > 0.02
+      Math.abs(currentHead - video.currentTime) > 0.015
     ) {
       video.currentTime = currentHead;
     }
@@ -428,13 +499,29 @@
     const buttons = Array.from(document.querySelectorAll("[data-nav]"));
     buttons.forEach((btn) => {
       btn.addEventListener("click", () => {
-        const id = btn.dataset.nav;
-        const seg = segmentRanges.find((s) => s.id === id);
-        if (!seg) return;
-        const targetScroll = (seg.start + seg.end) * 0.5;
-        window.scrollTo({ top: targetScroll, behavior: "smooth" });
+        animateToSegment(btn.dataset.nav);
       });
     });
+
+    const getCurrentHoldIndex = () => {
+      const activeBtn = navButtons.find((b) => b.classList.contains("is-active"));
+      const idx = HOLD_ORDER.indexOf(activeBtn?.dataset.nav || "intro");
+      return idx === -1 ? 0 : idx;
+    };
+
+    stepPrevBtn?.addEventListener("click", () => {
+      const idx = getCurrentHoldIndex();
+      if (idx > 0) animateToSegment(HOLD_ORDER[idx - 1]);
+    });
+
+    stepNextBtn?.addEventListener("click", () => {
+      const idx = getCurrentHoldIndex();
+      if (idx < HOLD_ORDER.length - 1) animateToSegment(HOLD_ORDER[idx + 1]);
+    });
+
+    // Cancel paced nav animation immediately if the user scrolls manually
+    window.addEventListener("wheel", cancelNavScroll, { passive: true });
+    window.addEventListener("touchstart", cancelNavScroll, { passive: true });
   }
 
   // Boot

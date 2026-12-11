@@ -27,12 +27,12 @@ ffmpeg -y ^
 
 if errorlevel 1 exit /b 1
 
-echo [2/4] Encoding desktop scroll-scrubbing video (1280px, every frame keyframe -g 1)...
-ffmpeg -y -i "film_master.mp4" -an -vf "scale=1280:-2" -c:v libx264 -crf 27 -g 1 -keyint_min 1 -pix_fmt yuv420p -movflags +faststart "site\media\film.mp4"
+echo [2/4] Encoding desktop scroll-scrubbing video (1920x1080, crf 23, every frame keyframe -g 1)...
+ffmpeg -y -i "film_master.mp4" -an -c:v libx264 -crf 23 -preset medium -g 1 -keyint_min 1 -pix_fmt yuv420p -movflags +faststart "site\media\film.mp4"
 if errorlevel 1 exit /b 1
 
-echo [3/4] Encoding mobile scroll-scrubbing video (854px, every frame keyframe -g 1)...
-ffmpeg -y -i "film_master.mp4" -an -vf "scale=854:-2" -c:v libx264 -crf 28 -g 1 -keyint_min 1 -pix_fmt yuv420p -movflags +faststart "site\media\film_mobile.mp4"
+echo [3/4] Encoding mobile scroll-scrubbing video (1280x720, crf 24, every frame keyframe -g 1)...
+ffmpeg -y -i "film_master.mp4" -an -vf "scale=1280:-2" -c:v libx264 -crf 24 -preset medium -g 1 -keyint_min 1 -pix_fmt yuv420p -movflags +faststart "site\media\film_mobile.mp4"
 if errorlevel 1 exit /b 1
 
 echo [4/4] Extracting poster.jpg...

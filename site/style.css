@@ -240,7 +240,7 @@ button {
   display: none;
 }
 
-/* ---------------- Scroll Hint ---------------- */
+/* ---------------- Scroll Hint & Stepper ---------------- */
 .scroll-hint {
   position: fixed;
   left: 50%;
@@ -262,6 +262,63 @@ button {
 .scroll-hint.is-hidden {
   opacity: 0;
   transform: translate(-50%, 10px);
+}
+
+.step-controls {
+  position: fixed;
+  left: 50%;
+  bottom: 20px;
+  transform: translateX(-50%);
+  z-index: 180;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 5px 10px;
+  border-radius: 999px;
+  background: rgba(16, 12, 9, 0.72);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.35s ease;
+}
+
+.step-controls.is-visible {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.step-btn {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-size: 0.85rem;
+  color: var(--text);
+  background: rgba(255, 255, 255, 0.06);
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.step-btn:hover:not(:disabled) {
+  background: var(--accent);
+  color: #110d09;
+}
+
+.step-btn:disabled {
+  opacity: 0.3;
+  cursor: default;
+}
+
+.step-label {
+  min-width: 68px;
+  text-align: center;
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--muted);
 }
 
 .scroll-hint__line {
@@ -855,5 +912,9 @@ button {
 
   .scroll-hint {
     bottom: 12px;
+  }
+
+  .step-controls {
+    display: none;
   }
 }
